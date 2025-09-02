@@ -11,5 +11,13 @@
         <PackageVersion Include="Newtonsoft.Json" Version="12.0.3" />
         <PackageVersion Include="Bruteflow.Kafka" Version="2.3.0" />
         <PackageVersion Include="JustEat.StatsD" Version="4.2.0" />
+
+        <PackageVersion Include="FluentAssertions" Version="5.10.3" />
+        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="16.8.0" />
+        <PackageVersion Include="Moq" Version="4.15.1" />
+        <PackageVersion Include="xunit" Version="2.4.0" />
+        <PackageVersion Include="xunit.runner.visualstudio" Version="2.4.3"/>
+        <PackageVersion Include="coverlet.collector" Version="1.3.0"/>
+
   </ItemGroup>
 </Project>
