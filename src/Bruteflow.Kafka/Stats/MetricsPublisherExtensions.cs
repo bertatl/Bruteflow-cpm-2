@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+// using Newtonsoft.Json;
+// using Newtonsoft.Json.Linq;
 
 namespace Bruteflow.Kafka.Stats
 {
@@ -73,19 +73,19 @@ namespace Bruteflow.Kafka.Stats
                 await _stats.Timing((long)result.Elapsed.TotalMilliseconds, nameof(StatMetrics.Time.ConsumeLatency)).ConfigureAwait(false);
                 return result.Result;
             }
-            
+
             private static async Task<TimeCounterResult<T>> TimeCounter<T>(Func<Task<T>> func)
             {
                 var sw = Stopwatch.StartNew();
                 var result = await func().ConfigureAwait(false);
-                sw.Stop();                
+                sw.Stop();
                 return new TimeCounterResult<T>
                 {
                     Result = result,
                     Elapsed = sw.Elapsed
                 };
             }
-            
+
             private static async Task<TimeSpan> TimeCounter(Func<Task> action)
             {
                 var sw = Stopwatch.StartNew();
@@ -118,9 +118,9 @@ namespace Bruteflow.Kafka.Stats
                 return this;
             }
 
-            public async Task<Metrics> SentBytes(JObject obj)
+            public async Task<Metrics> SentBytes(object obj)
             {
-                var sentBytes = Encoding.UTF8.GetBytes(obj.ToString(Formatting.None)).Length;
+                var sentBytes = Encoding.UTF8.GetBytes(obj.ToString()).Length;
                 await SentBytes(sentBytes).ConfigureAwait(false);
                 return this;
             }

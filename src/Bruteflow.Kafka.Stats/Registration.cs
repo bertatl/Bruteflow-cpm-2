@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using System.Linq;
-using Bruteflow.Abstract;
+using Bruteflow;
 using JustEat.StatsD;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,18 +9,18 @@ using Microsoft.Extensions.Logging;
 
 namespace Bruteflow.Kafka.Stats
 {
-    
+
     public static class Registration
     {
         public static void AddBruteflowStats(this IServiceCollection services, Action<PipelineRegister> action)
         {
             var descriptor = new ServiceDescriptor(typeof(IMetricsPublisher), typeof(BruteflowStatsDPublisher), ServiceLifetime.Singleton);
             services.Replace(descriptor);
-            
+
             var register = new PipelineRegister(services);
             action(register);
         }
-        
+
         public class PipelineRegister
         {
             private readonly IServiceCollection _services;
@@ -31,7 +31,7 @@ namespace Bruteflow.Kafka.Stats
             }
 
             public void StatD<TPipeline, TSettings>(TSettings settings, string pipeline, bool ignoreErrors = false)
-                where TPipeline : AbstractPipeline
+                where TPipeline : class
                 where TSettings : StatsDSettings
             {
                 _services.AddStatsD(

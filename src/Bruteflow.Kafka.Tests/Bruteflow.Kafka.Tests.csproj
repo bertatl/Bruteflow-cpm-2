@@ -1,29 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
-    <PropertyGroup>
-        <TargetFramework>netcoreapp3.1</TargetFramework>
-
-        <IsPackable>false</IsPackable>
-    </PropertyGroup>
-
-    <ItemGroup>
-        <PackageReference Include="FluentAssertions" />
-        <PackageReference Include="Microsoft.Extensions.Logging" />
-        <PackageReference Include="Microsoft.NET.Test.Sdk" />
-        <PackageReference Include="Moq" />
-        <PackageReference Include="xunit" />
-        <PackageReference Include="xunit.runner.visualstudio">
-          <PrivateAssets>all</PrivateAssets>
-          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-        </PackageReference>
-        <PackageReference Include="coverlet.collector">
-          <PrivateAssets>all</PrivateAssets>
-          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-        </PackageReference>
-    </ItemGroup>
-
-    <ItemGroup>
-      <ProjectReference Include="..\Bruteflow.Kafka\Bruteflow.Kafka.csproj" />
-    </ItemGroup>
-
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3"></PackageReference>
+    <PackageReference Include="xunit.runner.visualstudio" Version="*"></PackageReference>
+    <PackageReference Include="xunit.runner.console" Version="*"></PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="*"></PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.9"></PackageReference>
+    <PackageReference Include="FluentAssertions" Version="8.7.0"></PackageReference>
+    <PackageReference Include="xunit" Version="2.4.2"></PackageReference>
+    <PackageReference Include="Moq" Version="4.20.72"></PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Bruteflow.Kafka\Bruteflow.Kafka.csproj"></ProjectReference>
+  </ItemGroup>
 </Project>

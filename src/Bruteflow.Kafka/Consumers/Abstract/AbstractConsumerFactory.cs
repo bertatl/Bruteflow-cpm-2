@@ -1,4 +1,4 @@
-﻿using Bruteflow.Kafka.Settings;
+using Bruteflow.Kafka.Settings;
 using Confluent.Kafka;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
@@ -23,7 +23,7 @@ namespace Bruteflow.Kafka.Consumers.Abstract
         public virtual IKafkaConsumer<TKey, TValue> CreateConsumer()
         {
             Logger.LogDebug($"Registering consumer {Settings.GroupId}");
-            Logger.LogTrace(JsonConvert.SerializeObject(Settings));
+            Logger.LogTrace(System.Text.Json.JsonSerializer.Serialize(Settings));
 
             var config = CreateConsumerConfig(Settings);
             var consumerBuilder = new ConsumerBuilder<TKey, TValue>(config);

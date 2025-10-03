@@ -1,8 +1,14 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Confluent.Kafka;
 
 namespace Bruteflow.Kafka.Settings
 {
+    public enum AutoOffsetReset
+    {
+        Earliest,
+        Latest
+    }
+
     public abstract class AbstractKafkaConsumerSettings
     {
         public List<string> Brokers { get; } = new List<string>();

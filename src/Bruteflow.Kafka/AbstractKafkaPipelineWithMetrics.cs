@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Bruteflow.Abstract;
+using Bruteflow;
 using Bruteflow.Kafka.Consumers;
 using Bruteflow.Kafka.Settings;
 using Bruteflow.Kafka.Stats;

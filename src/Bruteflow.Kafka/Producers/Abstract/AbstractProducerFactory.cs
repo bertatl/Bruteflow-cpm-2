@@ -1,8 +1,9 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using Bruteflow.Kafka.Settings;
 using Confluent.Kafka;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using System.Collections.Generic;
 
 namespace Bruteflow.Kafka.Producers.Abstract
 {
@@ -34,14 +35,14 @@ namespace Bruteflow.Kafka.Producers.Abstract
         public IKafkaProducer<TKey, TValue> CreateProducer()
         {
             Logger.LogDebug($"Registering producer for topic '{Settings.Topic}'");
-            Logger.LogTrace(JsonConvert.SerializeObject(Settings));
+            Logger.LogTrace(System.Text.Json.JsonSerializer.Serialize(Settings));
 
             if (_producerRegistrations != null) return _producerRegistrations;
-            
+
             lock (_lockObject)
             {
                 if (_producerRegistrations != null) return _producerRegistrations;
-                
+
                 var producerBuilder = CreateProducerBuilder();
                 SetKeySerializer(producerBuilder);
                 SetValueSerializer(producerBuilder);
@@ -68,9 +69,9 @@ namespace Bruteflow.Kafka.Producers.Abstract
 
         protected virtual ProducerBuilder<TKey, TValue> CreateProducerBuilder()
         {
-            var config = new ProducerConfig
+            var config = new Dictionary<string, string>
             {
-                BootstrapServers = string.Join(',', Settings.Brokers)
+                { "bootstrap.servers", string.Join(',', Settings.Brokers) }
             };
             var producerBuilder = new ProducerBuilder<TKey, TValue>(config);
             return producerBuilder;

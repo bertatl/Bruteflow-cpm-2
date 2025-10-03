@@ -1,4 +1,4 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using Bruteflow.Kafka.Stats;
 using Confluent.Kafka;
 using Microsoft.Extensions.Logging;
@@ -9,7 +9,7 @@ namespace Bruteflow.Kafka.Producers.Abstract
     {
         private readonly IMetricsPublisher _stats;
 
-        protected internal KafkaProducerWithMetrics(ILogger logger, string topic, IProducer<TKey, TValue> producer,
+        protected internal KafkaProducerWithMetrics(ILogger logger, string topic, object producer,
             IMetricsPublisher stats)
             : base(logger, topic, producer)
         {

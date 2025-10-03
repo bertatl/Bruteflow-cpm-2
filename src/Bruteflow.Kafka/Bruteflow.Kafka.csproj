@@ -1,26 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
-
-    <PropertyGroup>
-        <TargetFramework>netcoreapp3.1</TargetFramework>
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-        <Title>Bruteflow.Kafka</Title>
-        <Authors>Alexander Goida</Authors>
-        <Copyright>Alexander Goida</Copyright>
-        <PackageProjectUrl>https://github.com/xtrmstep/Bruteflow</PackageProjectUrl>
-        <PackageLicenseUrl>https://github.com/xtrmstep/Bruteflow/blob/master/LICENSE</PackageLicenseUrl>
-        <RepositoryUrl>https://github.com/xtrmstep/Bruteflow</RepositoryUrl>
-        <RepositoryType>git</RepositoryType>
-        <PackageVersion>2.3.0</PackageVersion>
-        <LangVersion>8</LangVersion>
-    </PropertyGroup>
-
-    <ItemGroup>
-        <PackageReference Include="Bruteflow" />
-        <PackageReference Include="Confluent.Kafka" />
-        <PackageReference Include="MessagePack" />
-        <PackageReference Include="Microsoft.Extensions.Configuration" />
-        <PackageReference Include="Microsoft.Extensions.Logging" />
-        <PackageReference Include="Newtonsoft.Json" />
-    </ItemGroup>
-
+  <PropertyGroup>
+    <Authors>Alexander Goida</Authors>
+    <Copyright>Alexander Goida</Copyright>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageLicenseUrl>https://github.com/xtrmstep/Bruteflow/blob/master/LICENSE</PackageLicenseUrl>
+    <PackageProjectUrl>https://github.com/xtrmstep/Bruteflow</PackageProjectUrl>
+    <PackageVersion>2.3.0</PackageVersion>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/xtrmstep/Bruteflow</RepositoryUrl>
+    <TargetFramework>net8.0</TargetFramework>
+    <Title>Bruteflow.Kafka</Title>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Confluent.Kafka" Version="2.5.3" />
+    <PackageReference Include="Bruteflow" Version="2.3.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.9" />
+    <PackageReference Include="MessagePack" Version="3.1.3" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.9" />
+  </ItemGroup>
 </Project>

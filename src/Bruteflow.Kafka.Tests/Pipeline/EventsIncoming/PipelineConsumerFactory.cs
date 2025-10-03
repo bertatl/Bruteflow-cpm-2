@@ -1,15 +1,15 @@
-﻿using Bruteflow.Kafka.Consumers.Abstract;
+using Bruteflow.Kafka.Consumers.Abstract;
 using Confluent.Kafka;
 using Microsoft.Extensions.Logging;
-using Newtonsoft.Json.Linq;
+using System.Dynamic;
 
 namespace Bruteflow.Kafka.Tests.Pipeline.EventsIncoming
 {
-    public class PipelineConsumerFactory : AbstractConsumerFactory<Ignore, JObject>
+public class PipelineConsumerFactory : AbstractConsumerFactory<Ignore, ExpandoObject>
     {
-        public PipelineConsumerFactory(ILogger<PipelineConsumerFactory> logger, 
-            ConsumerSettingsTestEvents settings, 
-            IDeserializer<JObject> valueDeserializer) 
+        public PipelineConsumerFactory(ILogger<PipelineConsumerFactory> logger,
+            ConsumerSettingsTestEvents settings,
+            IDeserializer<ExpandoObject> valueDeserializer)
             : base(logger, settings, valueDeserializer)
         {
         }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Text;
 using Confluent.Kafka;
 using Newtonsoft.Json.Linq;
@@ -11,6 +11,7 @@ namespace Bruteflow.Kafka
         {
             public JObject Deserialize(ReadOnlySpan<byte> data, bool isNull, SerializationContext context)
             {
+                if (isNull) return null;
                 var json = Encoding.UTF8.GetString(data.ToArray());
                 return JObject.Parse(json);
             }

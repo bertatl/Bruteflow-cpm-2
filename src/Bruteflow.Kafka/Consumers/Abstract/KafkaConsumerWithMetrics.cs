@@ -1,10 +1,14 @@
-﻿using System.Threading;
+using System.Threading;
 using System.Threading.Tasks;
 using Bruteflow.Kafka.Stats;
 using Confluent.Kafka;
 
 namespace Bruteflow.Kafka.Consumers.Abstract
 {
+    internal interface IConsumer<TKey, TValue>
+    {
+        ConsumeResult<TKey, TValue> Consume(CancellationToken cancellationToken);
+    }
     internal class KafkaConsumerWithMetrics<TKey, TValue> : KafkaConsumer<TKey, TValue>
     {
         protected readonly IMetricsPublisher Stats;

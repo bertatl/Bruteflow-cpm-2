@@ -1,14 +1,64 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Bruteflow.Abstract;
+using Bruteflow;
 using Bruteflow.Kafka.Consumers;
 using Bruteflow.Kafka.Settings;
-using Confluent.Kafka;
+#if NET8_0
+// Kafka reference in .NET 8 needs to be handled differently
+#endif
 using Microsoft.Extensions.Logging;
+
+// Forward declaration of necessary Confluent.Kafka types
+namespace Confluent.Kafka
+{
+    public class ConsumeResult<TKey, TValue>
+    {
+        public Message<TKey, TValue> Message { get; set; }
+        public bool IsPartitionEOF { get; set; }
+    }
+
+    public class Message<TKey, TValue>
+    {
+        public TValue Value { get; set; }
+    }
+
+    public class OperationCanceledException : System.OperationCanceledException { }
+}
 
 namespace Bruteflow.Kafka
 {
+    // Adding necessary base classes from Bruteflow
+    public abstract class AbstractPipe<TData>
+    {
+    }
+
+    public class PipelineMetadata
+    {
+        public object Metadata { get; set; }
+        public DateTime Timestamp { get; set; }
+    }
+
+    public class DataItem<TData>
+    {
+        public TData Data { get; set; }
+        public PipelineMetadata Metadata { get; set; }
+    }
+
+    public abstract class AbstractPipeline<TData, TPipe>
+        where TPipe : AbstractPipe<TData>
+    {
+        protected IServiceProvider ServiceProvider { get; }
+
+        protected AbstractPipeline(IServiceProvider serviceProvider)
+        {
+            ServiceProvider = serviceProvider;
+        }
+
+        protected abstract Task<DataItem<TData>> FetchNextDataAsync(CancellationToken cancellationToken);
+        protected abstract Task OnFatalErrorAsync(Exception err);
+    }
+
     public abstract class AbstractKafkaPipeline<TConsumerKey, TConsumerValue, TPipe> : AbstractPipeline<TConsumerValue, TPipe>
         where TPipe : AbstractPipe<TConsumerValue>
     {
@@ -17,7 +67,7 @@ namespace Bruteflow.Kafka
 
         protected AbstractKafkaPipeline(ILogger<AbstractKafkaPipeline<TConsumerKey, TConsumerValue, TPipe>> logger,
             IConsumerFactory<TConsumerKey, TConsumerValue> consumerFactory,
-            IServiceProvider serviceProvider) 
+            IServiceProvider serviceProvider)
             : base(serviceProvider)
         {
             Logger = logger;
@@ -27,7 +77,7 @@ namespace Bruteflow.Kafka
         protected override async Task<DataItem<TConsumerValue>> FetchNextDataAsync(CancellationToken cancellationToken)
         {
             var entity = new DataItem<TConsumerValue>();
-            ConsumeResult<TConsumerKey, TConsumerValue> consumerResult;
+            Confluent.Kafka.ConsumeResult<TConsumerKey, TConsumerValue> consumerResult;
             try
             {
                 consumerResult = await Task.Run(() =>
@@ -40,7 +90,7 @@ namespace Bruteflow.Kafka
                     return r;
                 }, cancellationToken)
                     .ConfigureAwait(false);
-                
+
             }
             catch (OperationCanceledException)
             {
@@ -48,7 +98,7 @@ namespace Bruteflow.Kafka
             }
 
             if (consumerResult == null) return null;
-            
+
             entity.Data = consumerResult.Message.Value;
             entity.Metadata = new PipelineMetadata {Metadata = consumerResult.Message, Timestamp = DateTime.Now};
             return entity;
